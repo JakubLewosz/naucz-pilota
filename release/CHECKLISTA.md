@@ -22,7 +22,7 @@ Folder do wysłania tworzy `npm run release:prepare` w `release/Piko_Misja_Funkc
 0. **Klucz do aplikacji z wbudowanym AI.** Paczka jest zbudowana z kluczem z `.env` (`npm run desktop:dist:ai`, potem `npm run release:prepare`). Klucz wygasa 22 grudnia 2026, po ogłoszeniu wyników. Klucz da się wydobyć z pliku aplikacji, więc warto mieć limit wydatków albo niskie saldo bez automatycznego doładowania.
 1. Pobierz ze strony konkursu załączniki (Karta Zgłoszenia, Klauzula Informacyjna), wypełnij je i podpisz. Osoba niepełnoletnia potrzebuje podpisu rodzica lub opiekuna. Zeskanuj albo zrób wyraźne zdjęcia, wrzuć je do `01_formularze/` i usuń stamtąd plik `DO_UZUPELNIENIA.txt`.
 2. Sprawdź warunki udziału: uczeń szkoły ponadpodstawowej, poniżej 21 lat przez cały konkurs, drużyna maksymalnie dwuosobowa.
-3. (Zalecane) EXE w trybie pokazowym przeszedł test na Windows w GitHub Actions (28.11). Warto jeszcze uruchomić ZIP z folderu zgłoszenia (z wbudowanym Claude) na komputerze z Windows.
+3. Zrobione: EXE przeszedł test na Windows w GitHub Actions (28.11), a ZIP ze zgłoszenia z wbudowanym Claude na komputerze z Windows (29.11).
 4. Obejrzyj film w całości (dźwięk i napisy).
 5. Wrzuć cały folder `Piko_Misja_Funkcja_zgloszenie` na Google Drive albo OneDrive. Ustaw dostęp „każdy, kto ma link, może wyświetlać”. Otwórz link w oknie prywatnym i sprawdź, czy da się pobrać pliki.
 6. Wyślij link na informatyka_konkurs@uwb.edu.pl najpóźniej 29 listopada 2026. W treści podaj tytuł projektu „Piko: Misja Funkcja” oraz imiona i nazwiska członków drużyny.
