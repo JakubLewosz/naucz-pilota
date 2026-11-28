@@ -8,6 +8,8 @@ Projekt na konkurs „Sztuczna inteligencja wśród nas” Wydziału Informatyki
 
 ![Lot Piko z pamięcią z lekcji ucznia](docs/img/piko-lot.png)
 
+**Film (2:31):** [Piko_Misja_Funkcja_film.mp4](release/media/Piko_Misja_Funkcja_film.mp4) pokazuje całą pętlę na prawdziwym modelu: niepełna lekcja, rozbicie Piko, poprawiona lekcja i udany lot.
+
 ## Pomysł
 
 Najlepiej uczymy się, tłumacząc coś komuś innemu (tzw. efekt protegowanego, *learning by teaching*, por. „teachable agents”, np. Betty's Brain). W większości aplikacji to AI tłumaczy uczniowi. W Piko jest odwrotnie: **uczeń tłumaczy AI**.

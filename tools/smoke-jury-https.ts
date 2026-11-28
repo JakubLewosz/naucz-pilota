@@ -15,7 +15,7 @@ const subnet=`10.251.${randomInt(1,255)}`,allowed=`${subnet}.10`;
 const environment=path.join(directory,'backend.env'),override=path.join(directory,'compose.yaml');
 const rootCA=path.join(directory,'root.crt');
 const testKey='local-smoke-placeholder';
-await writeFile(environment,`OPENAI_API_KEY=${testKey}\n`,{mode:0o600});
+await writeFile(environment,`ANTHROPIC_API_KEY=${testKey}\n`,{mode:0o600});
 await writeFile(override,`services:
   backend:
     ports: !reset []
@@ -50,7 +50,7 @@ try{
  const config=JSON.parse(run([...stack,'config','--format','json','--no-env-resolution']));
  assert.equal(config.services.proxy.network_mode,'host');
  assert.deepEqual(config.services.backend.ports.map((port:{host_ip:string})=>port.host_ip),['127.0.0.1']);
- assert.ok(!config.services.proxy.env_file&&!JSON.stringify(config.services.proxy).includes('OPENAI_API_KEY'));
+ assert.ok(!config.services.proxy.env_file&&!JSON.stringify(config.services.proxy).includes('ANTHROPIC_API_KEY'));
  report.checks.push('Production proxy has Linux host networking; only backend loopback port and backend-only secret file');
 
  compose('up','-d','--build');
@@ -79,7 +79,7 @@ try{
   const post=(route,body,headers={})=>fetch(origin+route,{method:'POST',headers:{
    'Content-Type':'application/json',Origin:origin,...headers},body:JSON.stringify(body)});
   const home=await fetch(origin);assert.equal(home.status,200);assert.match(await home.text(),/Piko: Misja Funkcja/);
-  assert.deepEqual(await(await fetch(origin+'/api/health')).json(),{ok:true,mode:'live',available:true,provider:'openai',model:'gpt-6-luna'});
+  assert.deepEqual(await(await fetch(origin+'/api/health')).json(),{ok:true,mode:'live',available:true,provider:'anthropic',model:'claude-sonnet-5-5'});
   const badOrigin=await post('/api/session',{},{Origin:'https://foreign.invalid'});
   assert.equal(badOrigin.status,403);assert.equal((await badOrigin.json()).error.code,'ORIGIN_NOT_ALLOWED');
   const tooLarge=await post('/api/session',{text:'x'.repeat(20000)});assert.equal(tooLarge.status,413);
@@ -95,7 +95,7 @@ try{
   const envelope=await reply.json();assert.equal(envelope.error.code,'DAILY_BUDGET_EXHAUSTED');
   assert.equal(envelope.mode,'unavailable');assert.equal(envelope.model.requestCount,0);
   console.log(JSON.stringify({id:session.sessionId,cookie:cookie.split(';')[0]}));`,{allow:true,trust:true}));
- report.checks.push('Trusted TLS serves the page and Luna health; secure cookie, foreign origin rejection, 16 KiB body limit and budget 0');
+ report.checks.push('Trusted TLS serves the page and Claude health; secure cookie, foreign origin rejection, 16 KiB body limit and budget 0');
 
  compose('restart','backend');
  client(`import assert from 'node:assert/strict';
@@ -110,7 +110,7 @@ try{
   throw new Error('Backend session not reachable after restart.');`,{allow:true,trust:true,args:[session.id,session.cookie]});
  report.checks.push('Authenticated session survives backend restart on SQLite volume');
  const accessCode='offline-https-access-code-for-tests';
- await writeFile(environment,`OPENAI_API_KEY=${testKey}\nJURY_ACCESS_CODE=${accessCode}\n`,{mode:0o600});
+ await writeFile(environment,`ANTHROPIC_API_KEY=${testKey}\nJURY_ACCESS_CODE=${accessCode}\n`,{mode:0o600});
  codeAccess=true;
  compose('up','-d','backend','proxy');
  const codeConfig=JSON.parse(compose('config','--format','json','--no-env-resolution'));
@@ -131,7 +131,7 @@ try{
   const wrong=await fetch(origin+'/api/health',{headers:{'X-Piko-Access-Code':'incorrect'}});
   assert.equal(wrong.status,403);
   const valid=await fetch(origin+'/api/health',{headers:{'X-Piko-Access-Code':code}});
-  assert.equal(valid.status,200);assert.equal((await valid.json()).model,'gpt-6-luna');
+  assert.equal(valid.status,200);assert.equal((await valid.json()).model,'claude-sonnet-5-5');
   assert.equal((await fetch(origin)).status,200);`,{trust:true,args:[accessCode]});
  report.checks.push('Optional access-code stack admits an unknown source IP only with the correct code; static demo stays accessible');
  report.status='PASS';

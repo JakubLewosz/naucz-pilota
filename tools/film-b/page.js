@@ -102,6 +102,10 @@ function titleScene(id,extra){const sc=scene(id),c0=sc.c(0);
  up(sc.add('<h1 class="big">Piko:<br/><span>Misja Funkcja</span></h1>',170,260),sc.s.start+.3);
  up(sc.add('<div class="sub">Naucz Piko. Sprawdź siebie.</div>',176,620),sc.s.start+.9);
  if(extra)fade(sc.add(`<div style="font-size:32px;color:#4a5872">${extra}</div>`,180,730),sc.s.start+1.6);
+ if(extra){
+  pop(sc.add('<div class="chip" style="background:#fff;border:3px solid #1b2a4a;color:#1b2a4a;font-size:32px">github.com/JakubLewosz/naucz-pilota</div>',176,800),sc.s.start+2.2);
+  fade(sc.add('<div style="font-size:26px;line-height:1.4;color:#4a5872">Konkurs „Sztuczna inteligencja wśród nas”<br/>Wydział Informatyki Uniwersytetu w Białymstoku</div>',180,893),sc.s.start+2.8);
+ }
  const p=pikoBig(360,1300,170).expr(0,'happy');sc.el.append(p);pop(p,sc.s.start+.5,.6);return {sc,c0};
 }
 titleScene('title');
@@ -190,8 +194,9 @@ clipScene('game3');clipScene('game4');
  const calc='<svg width="54" height="54" viewBox="0 0 54 54"><rect x="9" y="5" width="36" height="44" rx="7" fill="#e9eeff" stroke="#2747b8" stroke-width="4"/><rect x="16" y="12" width="22" height="9" rx="2" fill="#2747b8"/><circle cx="19" cy="30" r="3" fill="#2747b8"/><circle cx="27" cy="30" r="3" fill="#2747b8"/><circle cx="35" cy="30" r="3" fill="#2747b8"/><circle cx="19" cy="40" r="3" fill="#2747b8"/><circle cx="27" cy="40" r="3" fill="#2747b8"/><circle cx="35" cy="40" r="3" fill="#2747b8"/></svg>';
  up(sc.add(`<div class="fact">${shield}Tekst gracza to dla AI tylko dane: ukryte polecenia nie działają.</div>`,150,520),c0.t+c0.d*.5);
  up(sc.add(`<div class="fact">${calc}O wyniku lotu nigdy nie decyduje AI.</div>`,150,640),c1.t+c1.d*.45);
- const chips=['Przeglądarka','Aplikacja Windows z wbudowanym AI','Tryb pokazowy offline','223 testy automatyczne'];let x=150;
- chips.forEach((c,i)=>{const e=sc.add(`<div class="chip ok">${c}</div>`,x,790);pop(e,c2.t+.2+i*.45);x+=c.length*17.5+90;});
+ const chips=['Przeglądarka','Aplikacja Windows z wbudowanym AI','Tryb pokazowy offline','225 testów automatycznych'];
+ const rowEl=sc.add('<div style="display:flex;gap:20px;width:1620px"></div>',150,790);
+ chips.forEach((c,i)=>{const e=document.createElement('div');e.className='chip ok';e.style.position='static';e.style.fontSize='27px';e.style.padding='12px 22px';e.textContent=c;rowEl.append(e);pop(e,c2.t+.2+i*.45);});
 }
 titleScene('outro','Gra edukacyjna o funkcjach, AI: Claude Sonnet 5.5');
 
