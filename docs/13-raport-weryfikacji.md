@@ -22,7 +22,7 @@ Claude Sonnet 5.5, prompt 2.1.0. Piko w locie zna tylko lekcje gracza. Szczegó�
 
 - Windows x64: paczka zbudowana na macOS (electron-builder). Kontrola `release:check` przeszła: plik EXE, zgodność archiwum aplikacji z buildem, brak sekretów i rozwiązań autora w paczce.
 - macOS: spakowana aplikacja Electron przeszła misję 1 offline i zachowała postęp po ponownym uruchomieniu.
-- Uruchomienie EXE na Windows: wcześniejszy przebieg GitHub Actions (Windows Server) potwierdził start, misję 1 i zachowanie postępu dla starszej wersji. Dla aktualnej wersji ten sam workflow jest gotowy do uruchomienia.
+- Uruchomienie EXE na Windows: przebieg GitHub Actions z 28 listopada 2026 (Windows Server, aktualny kod) zbudował aplikację na Windows, uruchomił EXE, przeszedł misję 1, potwierdził zachowanie postępu po restarcie oraz połączenie z serwerem przez HTTP i HTTPS. W tym przebiegu aplikacja działała w trybie pokazowym; wariant z wbudowanym Claude sprawdzono na macOS.
 
 ## Serwer
 
