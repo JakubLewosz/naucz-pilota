@@ -33,7 +33,7 @@ const backend=createApp({store,config:{mode:'live',model:'local-stub',production
  if(seen.length===3)await delay(slowReplyMs);
  const transfer=context.phase==='robot_propose';
  return {text:JSON.stringify({
-  utterancePL:transfer?'Proponuję stałą 3.':stubReply(seen.length),followUpPL:null,
+  utterancePL:transfer?'Proponuję stałą 3.':stubReply(seen.length),followUpPL:null,pikoBeliefPL:transfer?null:'Myślę, że stała ustawia wysokość toru.',
   explanationAssessment:transfer?'not_applicable':'partial',proposedExpression:transfer?'3':null,
   suggestedRuleId:null,usedFactIds:[],action:transfer?'propose_attempt':'explain_back'
  }),actualModel:'local-stub',responseId:'local-stub',inputTokens:null,outputTokens:null};
@@ -96,9 +96,9 @@ try{
  const send=async(text:string,turn:number)=>{
   await input.fill(text);
   await page.getByRole('button',{name:'Powiedz Piko'}).click();
-  if(turn===3)await page.getByRole('status').filter({hasText:'Oczekiwanie na odpowiedź Piko'}).waitFor();
+  if(turn===3)await page.getByRole('status').filter({hasText:'Piko myśli nad Twoim wyjaśnieniem'}).waitFor();
   await page.getByText(stubReply(turn),{exact:true}).waitFor({timeout:25000});
-  assert.match(await page.getByTestId('ai-mode').innerText(),/Live/,(await page.getByRole('alert').allTextContents()).join(' '));
+  assert.match(await page.getByTestId('ai-mode').innerText(),/Prawdziwe AI/,(await page.getByRole('alert').allTextContents()).join(' '));
  };
  await send('Pierwsze wyjaśnienie.',1);
  await send('Drugie wyjaśnienie.',2);
@@ -109,22 +109,22 @@ try{
  assert.deepEqual(seen[2],[]);
  if(tls){
   await page.getByLabel('Twój poprawiony wzór').fill('2');
-  await page.locator('#prediction0').fill('2');
-  await page.locator('#prediction1').fill('2');
   await page.getByRole('button',{name:'Sprawdź naprawę'}).click();
   await page.getByRole('button',{name:'Zapisz notatkę dla Piko'}).click();
   await page.getByRole('button',{name:'Piko, spróbuj sam'}).click();
   await page.getByText('Proponuję stałą 3.',{exact:true}).waitFor();
   await page.getByLabel('Jeszcze nie wiem',{exact:true}).check();
   await page.getByRole('button',{name:'Sprawdź lot Piko'}).click();
-  assert.match(await page.getByRole('region',{name:'Sprawdzone obliczenia'}).innerText(),/Bezpieczny lot/);
+  assert.match(await page.getByRole('region',{name:'Wynik lotu'}).innerText(),/Bezpieczny lot/);
   report.transferChecked=true;
   const listener=server;
   await new Promise<void>(resolve=>listener.close(()=>resolve()));
-  await page.getByRole('button',{name:'Jedna poprawka Piko'}).click();
+  await page.getByRole('button',{name:'Popraw lekcję dla Piko'}).click();
+  await input.fill('Poprawiona lekcja bez serwera.');
+  await page.getByRole('button',{name:'Powiedz Piko'}).click();
   await page.getByText('Brak połączenia z serwerem live.',{exact:false}).waitFor();
   assert.match(await page.getByTestId('ai-mode').innerText(),/AI niedostępne/);
-  assert.match(await page.getByRole('region',{name:'Sprawdzone obliczenia'}).innerText(),/Bezpieczny lot/);
+  assert.equal(await input.inputValue(),'Poprawiona lekcja bez serwera.');
   report.disconnectedStateVerified=true;
  }
  report.status='PASS';
