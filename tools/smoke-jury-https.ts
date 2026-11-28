@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {randomInt,randomUUID} from 'node:crypto';
-import {mkdtemp,rm,writeFile} from 'node:fs/promises';
+import {chmod,mkdtemp,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -58,6 +58,8 @@ try{
   try{compose('cp','proxy:/data/caddy/pki/authorities/local/root.crt',rootCA);break;}
   catch(error){if(i===29)throw error;await delay(250);}
  }
+ // docker cp zachowuje tryb 0600 z kontenera; klient Node w kontenerze działa jako inny użytkownik.
+ await chmod(rootCA,0o644);
  client(`import assert from 'node:assert/strict';
   await assert.rejects(fetch(process.argv[1]+'/api/health'),error=>
    ['UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY'].includes(error.cause?.code));`,{allow:true});
