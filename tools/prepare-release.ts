@@ -20,7 +20,7 @@ for(const [source,target] of [
 }
 // Historical live clips are described in the report, separate from this candidate's film.
 // Folder dla jury: bez roboczych notatek autora (checklista i stan paczki zostają w release/).
-for(const stale of ['CHECKLISTA.md','STAN_PACZKI.json','01_formularze/README.md'])await rm(`${root}/${stale}`,{force:true});
+for(const stale of ['CHECKLISTA.md','STAN_PACZKI.json','01_formularze/README.md','.DS_Store'])await rm(`${root}/${stale}`,{force:true});
 await writeFile(`${root}/CZYTAJ_MNIE.txt`,`Piko: Misja Funkcja — zgłoszenie do konkursu „Sztuczna inteligencja wśród nas”
 
 01_formularze   Karta Zgłoszenia i Klauzula Informacyjna (skany)

@@ -22,7 +22,7 @@ export function roots(p: Polynomial, y: number): number[] {
 }
 export const resultMessages: Record<string,string> = {
  SUCCESS:'Bezpieczny lot. Wszystkie bramki zaliczone.', FAMILY_MISMATCH:'W tej misji użyj dozwolonej rodziny funkcji.',
- CONSTRAINT_VIOLATION:'Zachowaj podane blokady współczynników i wierzchołka.', START_MISS:'Tor omija otwór startowy. Sprawdź wysokość przy starcie.',
+ CONSTRAINT_VIOLATION:'W tej misji część liczb we wzorze jest ustalona. Sprawdź wiersze „Ustalone” pod planszą.', START_MISS:'Tor omija otwór startowy. Sprawdź wysokość przy starcie.',
  OUT_OF_BOUNDS:'Fragment toru wychodzi poza planszę. Cały robot musi zmieścić się w jej granicach.', OBSTACLE_COLLISION:'Piko dotyka przeszkody. Zostaw miejsce na jego szerokość.',
  GATE_MISS:'Piko nie mieści się w bramce lub mecie. Sprawdź wskazany punkt.'
 };

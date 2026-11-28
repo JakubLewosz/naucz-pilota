@@ -22,7 +22,8 @@ export function rulesForAiTurn(state:GameState,role:'teach'|'robot_transfer'){
  ));
  const current=state.runs[state.missionId].rule;
  if(role==='robot_transfer'&&current){
-  return [...prior.filter(rule=>rule.missionId!==state.missionId),current];
+  // W locie Piko zna lekcje gracza: bieżącą i te z wcześniejszych misji (z notatkami).
+  return [...visibleJournalRules(state).filter(rule=>rule.missionId!==state.missionId),current];
  }
  return prior;
 }

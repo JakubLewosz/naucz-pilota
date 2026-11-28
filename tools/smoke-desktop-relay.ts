@@ -76,8 +76,8 @@ try{
  if(tls){
   assert.equal((await page.evaluate(()=>window.piko!.getAiStatus())).available,false);
   await page.getByRole('button',{name:'Ustawienia',exact:true}).click();
-  await page.getByText('Masz kod dostępu do live?',{exact:true}).click();
-  await page.getByLabel('Kod dostępu do live',{exact:true}).fill(testAccessCode);
+  await page.getByText('Masz kod dostępu do prawdziwego AI?',{exact:true}).click();
+  await page.getByLabel('Kod dostępu do prawdziwego AI',{exact:true}).fill(testAccessCode);
   await page.getByRole('button',{name:'Połącz z kodem'}).click();
   await page.getByText('Serwer potwierdził dostęp.',{exact:false}).waitFor();
   assert.ok(!(await page.evaluate(()=>JSON.stringify(localStorage))).includes(testAccessCode));
@@ -90,7 +90,7 @@ try{
  await page.getByLabel('Wzór funkcji',{exact:true}).press('Enter');
  await page.getByRole('button',{name:'Teraz naucz Piko'}).click();
  await page.getByRole('button',{name:'Ustawienia',exact:true}).click();
- await page.getByRole('button',{name:'Wybierz live',exact:true}).click();
+ await page.getByRole('button',{name:'Włącz prawdziwe AI',exact:true}).click();
  await page.getByRole('button',{name:'Wróć do gry'}).click();
  const input=page.getByLabel('Co Piko powinien zmienić i dlaczego?');
  const send=async(text:string,turn:number)=>{
@@ -122,7 +122,7 @@ try{
   await page.getByRole('button',{name:'Popraw lekcję dla Piko'}).click();
   await input.fill('Poprawiona lekcja bez serwera.');
   await page.getByRole('button',{name:'Powiedz Piko'}).click();
-  await page.getByText('Brak połączenia z serwerem live.',{exact:false}).waitFor();
+  await page.getByText('Brak połączenia z serwerem AI.',{exact:false}).waitFor();
   assert.match(await page.getByTestId('ai-mode').innerText(),/AI niedostępne/);
   assert.equal(await input.inputValue(),'Poprawiona lekcja bez serwera.');
   report.disconnectedStateVerified=true;

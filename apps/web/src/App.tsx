@@ -135,7 +135,7 @@ export function App(){
  }
  async function connectWithCode(){
   if(checkingAccess)return;
-  setCheckingAccess(true);setAccessFeedback('Sprawdzanie dostępu do live…');
+  setCheckingAccess(true);setAccessFeedback('Sprawdzanie dostępu do prawdziwego AI…');
   try{
    const status=await setAccessCode(accessInput);
    setAccessInput('');
@@ -186,7 +186,7 @@ export function App(){
   <section className="steps-overview" aria-label="Jak przebiega misja">
    {roles.map((step,i)=><div key={step}><b aria-hidden="true">{i+1}</b><strong>{roleLabels[step]}</strong><p>{['Przetestuj własny wzór.','Wyjaśnij, dlaczego działa.','Przewidź i sprawdź jego pomysł.','Nowa plansza. Twój samodzielny lot.'][i]}</p></div>)}
   </section>
-  <p className="availability">{s.liveAvailable?'Piko odpowiada przez prawdziwe AI (Claude). Tryb możesz zmienić w ustawieniach.':'Grasz w trybie pokazowym: odpowiedzi Piko są przygotowane wcześniej. Cała gra działa też bez internetu.'}</p>
+  <p className="availability">{s.liveAvailable&&s.mode!=='demo'?'Piko odpowiada przez prawdziwe AI (Claude). Tryb możesz zmienić w ustawieniach.':'Grasz w trybie pokazowym: odpowiedzi Piko są przygotowane wcześniej. Cała gra działa też bez internetu.'}</p>
  </>}
  {s.page==='missions'&&<>
   <h1 ref={heading} tabIndex={-1}>Misje</h1>
@@ -213,7 +213,7 @@ export function App(){
  <Board scene={scene} expression={role==='robot_transfer'?(r.robotChecked?r.robot?.learner?.proposedExpression??'':''):r.drafts[role]} showPath={!blind&&(role!=='robot_transfer'||r.robotChecked)} result={role==='robot_transfer'?r.robotChecked?r.attempts.robot_transfer?.at(-1)?.result??null:null:currentResult} flightId={last?.id} reduced={reduced} hitbox={s.settings.hitbox}/>
  <div className="constraints">
   <strong>Dozwolone funkcje:</strong> {scene.allowedFamilies.map(f=>familyName[f]).join(', ')}.
-  {Object.entries(scene.coefficientLocks).filter(([,value])=>value!==0).map(([key,value])=><p key={key}>Ustalone: {coefficientWords[key as keyof typeof coefficientWords]} = {String(value).replace('.',',')}.</p>)}
+  {Object.entries(scene.coefficientLocks).filter(([key,value])=>value!==0||Number(key[1])<={constant:0,linear:1,quadratic:2}[scene.allowedFamilies.at(-1)??'quadratic']).map(([key,value])=><p key={key}>Ustalone: {coefficientWords[key as keyof typeof coefficientWords]} = {String(value).replace('.',',')}.</p>)}
   {scene.vertexLock&&<p>Ustalone: wierzchołek {Object.entries(scene.vertexLock).map(([k,v])=>`${k} = ${String(v).replace('.',',')}`).join(', ')}.</p>}
  </div>
  <div aria-live="polite" className="feedback">{s.error&&<p className="error" role="alert">! {s.error}</p>}{last&&!blind&&(role!=='robot_transfer'||r.robotChecked)&&<FlightResult attempt={last} robotStart={role==='robot_transfer'?scene.start:undefined}/>}{blind&&<p className="notice">Nowa plansza, teraz bez podpowiedzi. Tor zobaczysz po zatwierdzeniu wzoru. Błąd składni nie zużywa pierwszej próby.</p>}</div>
@@ -276,20 +276,20 @@ export function App(){
  {s.mode==='unavailable'&&['teach','robot_transfer'].includes(role)&&<div className="notice">
   <p>Brak odpowiedzi AI. Twoje wpisy są zachowane.</p>
   {(role==='teach'||canAskRobot(s,r))&&<button className="secondary" disabled={s.busy||role==='teach'&&!r.explanation.trim()} onClick={()=>void askPiko()}>Spróbuj ponownie</button>}
-  <button disabled={s.busy} onClick={()=>dispatch({type:'MODE',mode:'demo'})}>Wybierz tryb demonstracyjny</button>
+  <button disabled={s.busy} onClick={()=>dispatch({type:'MODE',mode:'demo'})}>Przejdź na tryb pokazowy</button>
  </div>}
  {s.mode==='live'&&role==='robot_transfer'&&r.robotFailures>=2&&!s.busy&&<div className="notice">
   <p>AI dwa razy nie odpowiedziało. Możesz przejść na tryb pokazowy albo pominąć lot Piko.</p>
-  <button onClick={()=>dispatch({type:'MODE',mode:'demo'})}>Wybierz tryb demonstracyjny</button>
+  <button onClick={()=>dispatch({type:'MODE',mode:'demo'})}>Przejdź na tryb pokazowy</button>
  </div>}
  </aside></div></>}
- {s.page==='journal'&&journalAvailable&&<><h1 ref={heading} tabIndex={-1}>Dziennik zasad</h1><p>Zasady, które przekazujesz Piko w lekcjach. Piko pamięta je dzięki notatkom zapisanym w grze.</p>{journalRules.length===0&&<p className="sheet">Zasada pojawi się po pierwszej samodzielnej próbie w danej misji.</p>}{journalRules.map(e=>{const mission=missionById(e.missionId),run=s.runs[e.missionId];return <article className="journal-entry note-card" key={e.missionId}><p className="mission-number">Misja {mission.order}</p><h2>{mission.title}</h2><p><strong>Zasada sprawdzona przez grę:</strong> <span>{mission.ruleText}</span></p>{run?.rule?.lessonNote&&<PikoBelief label="Piko zapamiętał z Twojej lekcji" belief={run.rule.lessonNote.pikoBeliefPL??null} fallback={run.rule.lessonNote.explanationPL}/>}<p className="muted">Piko: {robotOutcome(run)}. Twoja pierwsza próba: {run?.firstHuman?(run.firstHuman.result.ok?'poprawna':'do poprawy'):'przed Tobą'}</p></article>;})}<button onClick={()=>go('game')}>Wróć do lotu</button></>}
+ {s.page==='journal'&&journalAvailable&&<><h1 ref={heading} tabIndex={-1}>Dziennik zasad</h1><p>Zasady, które przekazujesz Piko w lekcjach. Piko pamięta je dzięki notatkom zapisanym w grze.</p>{journalRules.length===0&&<p className="sheet">Zasada pojawi się po pierwszej samodzielnej próbie w danej misji.</p>}{journalRules.map(e=>{const mission=missionById(e.missionId),run=s.runs[e.missionId];return <article className="journal-entry note-card" key={e.missionId}><p className="mission-number">Misja {mission.order}</p><h2>{mission.title}</h2><p><strong>Zasada sprawdzona przez grę:</strong> <span>{mission.ruleText}</span></p>{run?.rule?.lessonNote&&<PikoBelief label="Piko zapamiętał z Twojej lekcji" belief={run.rule.lessonNote.pikoBeliefPL??null} fallback={run.rule.lessonNote.explanationPL}/>}<p className="muted">Piko: {robotOutcome(run).replace(/\.$/,'')}. Twoja pierwsza próba: {run?.firstHuman?(run.firstHuman.result.ok?'poprawna':'do poprawy'):'przed Tobą'}</p></article>;})}<button onClick={()=>go('game')}>Wróć do lotu</button></>}
  {s.page==='summary'&&canOpenPage(s,'summary')&&<><div className="summary-mark" aria-hidden="true"><Piko/><span>✓</span></div><p className="mission-number">Misja {m.order} z 6</p><h1 ref={heading} tabIndex={-1}>{m.order===6?'Dobra robota — wszystkie sześć misji ukończone':'Misja ukończona'}</h1><Summary r={r}/>{s.archive[m.id]?.length>0&&<details><summary>Poprzednie podejścia ({s.archive[m.id].length})</summary>{s.archive[m.id].map(old=><Summary key={old.id} r={old}/>)}</details>}<div className="actions">{m.order<6?<button onClick={()=>dispatch({type:'MISSION',id:`M0${m.order+1}`})}>Następna misja</button>:<button onClick={()=>go('missions')}>Zobacz wszystkie misje</button>}<button className="secondary" onClick={()=>dispatch({type:'REPLAY',id:m.id})}>Powtórz misję</button></div><p className="muted">Powtórka zachowuje pełny zapis poprzedniego podejścia. Wynik opisuje to zadanie; nie jest diagnozą trwałej wiedzy.</p>{m.order===6&&missions.filter(mission=>hasIndependentAttempt(s,mission.id)).map(mission=><section key={mission.id}><h2>{mission.title}</h2>{s.runs[mission.id]&&<Summary r={s.runs[mission.id]}/>}</section>)}</>}
  {s.page==='about'&&<section className="sheet prose"><h1 ref={heading} tabIndex={-1}>Jak działa Piko?</h1><Piko/><p><strong>Piko to robot-uczeń.</strong> Uczy się od Ciebie: gdy wyjaśnisz mu zasadę, sam spróbuje ją zastosować na nowej trasie. Najlepiej uczymy się, tłumacząc coś komuś innemu — i właśnie to robisz w grze.</p><p><strong>Kto tu myśli?</strong> Rozmowę z Piko prowadzi model językowy Claude. Piko może się pomylić, tak jak prawdziwy uczeń. Dlatego każdy lot — Twój i jego — dokładnie przelicza sama gra. To ona decyduje, czy tor przeszedł przez bramki, a nie AI.</p><p><strong>Tryb pokazowy.</strong> Bez połączenia z AI gra działa dalej, a Piko odpowiada gotowymi, wcześniej przygotowanymi tekstami. Zawsze widzisz, który tryb jest włączony.</p><p><strong>Twoje dane.</strong> Postęp zostaje na tym urządzeniu. Nie ma kont ani rankingów. W trybie z AI do serwera trafia tylko treść zadania i Twoje wyjaśnienie; rozmowa wygasa po 24 godzinach, a „Wyczyść rozmowę” usuwa ją od razu.</p><button onClick={()=>go('game')}>Przejdź do lotu</button></section>}
- {s.page==='settings'&&<section className="sheet prose"><h1 ref={heading} tabIndex={-1}>Ustawienia</h1><h2>Połączenie</h2><p>{modeText[s.mode]}</p><div className="actions"><button className="secondary" onClick={()=>dispatch({type:'MODE',mode:'demo'})}>Wybierz demo</button><button className="secondary" onClick={()=>dispatch({type:'MODE',mode:'live'})}>Wybierz live</button></div><p className="muted">„Demo” to tryb pokazowy z gotowymi odpowiedziami — działa bez internetu. „Live” to prawdziwe AI. {s.liveAvailable?'Prawdziwe AI jest teraz dostępne.':'Prawdziwe AI nie jest teraz dostępne.'}</p><details className="access-panel"><summary>Masz kod dostępu do live?</summary>
+ {s.page==='settings'&&<section className="sheet prose"><h1 ref={heading} tabIndex={-1}>Ustawienia</h1><h2>Połączenie</h2><p>{modeText[s.mode]}</p><div className="actions"><button className="secondary" onClick={()=>dispatch({type:'MODE',mode:'demo'})}>Włącz tryb pokazowy</button><button className="secondary" onClick={()=>dispatch({type:'MODE',mode:'live'})}>Włącz prawdziwe AI</button></div><p className="muted">Tryb pokazowy ma gotowe odpowiedzi Piko i działa bez internetu. W trybie prawdziwego AI Piko odpowiada przez model Claude. {s.liveAvailable?'Prawdziwe AI jest teraz dostępne.':'Prawdziwe AI nie jest teraz dostępne.'}</p><details className="access-panel"><summary>Masz kod dostępu do prawdziwego AI?</summary>
  <form onSubmit={event=>{event.preventDefault();void connectWithCode();}}>
   <p className="muted">Jeśli prowadzący udostępnił Ci kod, wpisz go tutaj. Dostęp będzie pamiętany do zamknięcia aplikacji lub odświeżenia strony.</p>
-  <label htmlFor="access-code">Kod dostępu do live</label>
+  <label htmlFor="access-code">Kod dostępu do prawdziwego AI</label>
   <input id="access-code" type="password" autoComplete="off" maxLength={256} value={accessInput} onChange={event=>setAccessInput(event.target.value)}/>
   <button disabled={checkingAccess||!accessInput} type="submit">Połącz z kodem</button>
   <p role="status">{accessFeedback}</p>

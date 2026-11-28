@@ -68,7 +68,7 @@ Do paczki z wbudowanym AI używaj osobnego klucza z limitem wydatków ustawionym
 
 ```sh
 npm run typecheck && npm run lint
-npm test                     # 225 testów automatycznych (w tym 62 testy treści)
+npm test                     # 231 testów automatycznych (w tym 62 testy treści)
 npm run test:content         # same testy treści misji (62)
 npx playwright install chromium
 npm run test:e2e             # 17 testów całej gry w przeglądarce

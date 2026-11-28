@@ -1,4 +1,4 @@
-const {app,BrowserWindow,protocol,net,ipcMain}=require('electron');
+const {app,BrowserWindow,Menu,protocol,net,ipcMain}=require('electron');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const fs=require('node:fs');
@@ -25,7 +25,7 @@ async function startEmbeddedAi(){
  }catch(error){console.error('Embedded AI unavailable:',error instanceof Error?error.message:error);embedded=null;}
 }
 function endpoint(route){
- if(!base)throw new Error('Brak skonfigurowanego serwera live. Wybierz demo.');
+ if(!base)throw new Error('Brak skonfigurowanego serwera AI. Włącz tryb pokazowy.');
  const url=new URL(base);
  if(url.username||url.password||url.search||url.hash||url.pathname!=='/')throw new Error('Nieprawidłowy adres backendu.');
  if(url.protocol!=='https:'&&!(url.protocol==='http:'&&url.hostname==='127.0.0.1'&&(!app.isPackaged||embedded)))throw new Error('Backend wymaga HTTPS.');
@@ -38,13 +38,13 @@ async function relay(route,body){
  try{
   const response=await fetch(url,{method:body?'POST':'GET',redirect:'error',headers:{'Origin':'app://piko','X-Piko-Desktop':'1',...(accessCode?{'X-Piko-Access-Code':accessCode}:{}),...(body?{'Content-Type':'application/json'}:{}),...(token?{'Authorization':`Bearer ${token}`}:{})},...(body?{body:JSON.stringify(body)}:{}),signal});
   const result=await response.json().catch(()=>null);
-  if(!result)throw new Error(response.status===403?'Brak dostępu do serwera live z tej sieci.':'Serwer live zwrócił nieczytelną odpowiedź.');
+  if(!result)throw new Error(response.status===403?'Brak dostępu do serwera AI z tej sieci.':'Serwer AI zwrócił nieczytelną odpowiedź.');
   if(result.token){token=result.token;delete result.token;}
-  if(!response.ok&&!result.schemaVersion)throw new Error(result.error?.messagePL||'Serwer live jest niedostępny.');
+  if(!response.ok&&!result.schemaVersion)throw new Error(result.error?.messagePL||'Serwer AI jest niedostępny.');
   return result;
  }catch(error){
-  if(signal.aborted)throw new Error('Przekroczono czas oczekiwania na serwer live. Twoje wpisy są zachowane.',{cause:error});
-  if(error instanceof TypeError)throw new Error('Brak połączenia z serwerem live. Twoje wpisy są zachowane.',{cause:error});
+  if(signal.aborted)throw new Error('Przekroczono czas oczekiwania na serwer AI. Twoje wpisy są zachowane.',{cause:error});
+  if(error instanceof TypeError)throw new Error('Brak połączenia z serwerem AI. Twoje wpisy są zachowane.',{cause:error});
   throw error;
  }
 }
@@ -53,6 +53,8 @@ function assertSender(event){if(!windowRef||event.sender!==windowRef.webContents
 if(!app.requestSingleInstanceLock())app.exit(0);
 app.on('second-instance',()=>{if(windowRef){if(windowRef.isMinimized())windowRef.restore();windowRef.focus();}});
 app.whenReady().then(async()=>{
+ // Bez domyślnego angielskiego menu Electron (File/Edit/View); gra ma własne przyciski.
+ Menu.setApplicationMenu(null);
  await startEmbeddedAi();
  protocol.handle('app',request=>{
   const url=new URL(request.url);

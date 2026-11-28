@@ -205,7 +205,7 @@ try{
  await practice(prep,m04);
  await repair(prep,m04);
  await button(prep,'Ustawienia').click();
- await button(prep,'Wybierz live').click();
+ await button(prep,'Włącz prawdziwe AI').click();
  await button(prep,'Wróć do gry').click();
  await prep.getByLabel('Co Piko powinien zmienić i dlaczego?').waitFor();
  await prep.waitForFunction(()=>JSON.parse(localStorage.getItem('naucz-pilota.v1')!).mode==='live');

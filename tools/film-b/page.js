@@ -194,7 +194,7 @@ clipScene('game3');clipScene('game4');
  const calc='<svg width="54" height="54" viewBox="0 0 54 54"><rect x="9" y="5" width="36" height="44" rx="7" fill="#e9eeff" stroke="#2747b8" stroke-width="4"/><rect x="16" y="12" width="22" height="9" rx="2" fill="#2747b8"/><circle cx="19" cy="30" r="3" fill="#2747b8"/><circle cx="27" cy="30" r="3" fill="#2747b8"/><circle cx="35" cy="30" r="3" fill="#2747b8"/><circle cx="19" cy="40" r="3" fill="#2747b8"/><circle cx="27" cy="40" r="3" fill="#2747b8"/><circle cx="35" cy="40" r="3" fill="#2747b8"/></svg>';
  up(sc.add(`<div class="fact">${shield}Tekst gracza to dla AI tylko dane: ukryte polecenia nie działają.</div>`,150,520),c0.t+c0.d*.5);
  up(sc.add(`<div class="fact">${calc}O wyniku lotu nigdy nie decyduje AI.</div>`,150,640),c1.t+c1.d*.45);
- const chips=['Przeglądarka','Aplikacja Windows z wbudowanym AI','Tryb pokazowy offline','225 testów automatycznych'];
+ const chips=['Przeglądarka','Aplikacja Windows z wbudowanym AI','Tryb pokazowy offline','231 testów automatycznych'];
  const rowEl=sc.add('<div style="display:flex;gap:20px;width:1620px"></div>',150,790);
  chips.forEach((c,i)=>{const e=document.createElement('div');e.className='chip ok';e.style.position='static';e.style.fontSize='27px';e.style.padding='12px 22px';e.textContent=c;rowEl.append(e);pop(e,c2.t+.2+i*.45);});
 }

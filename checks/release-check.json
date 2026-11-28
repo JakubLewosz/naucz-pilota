@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-28T23:21:43.186Z",
+  "date": "2026-11-28T23:49:15.765Z",
   "status": "PASS LOCAL CHECKS",
   "checks": [
     {
@@ -33,12 +33,12 @@
       "detail": "No answer corpus, provider keys, runtime code compilation or source maps."
     },
     {
-      "name": "renderer index-CA04FjMy.js",
+      "name": "renderer index-DeQWWN6b.css",
       "status": "PASS",
       "detail": "No answer corpus, provider keys, runtime code compilation or source maps."
     },
     {
-      "name": "renderer index-DeQWWN6b.css",
+      "name": "renderer index-n5mqdK_5.js",
       "status": "PASS",
       "detail": "No answer corpus, provider keys, runtime code compilation or source maps."
     },
@@ -116,8 +116,8 @@
     },
     {
       "file": "Piko_Misja_Funkcja_1.0.0_Windows_x64.zip",
-      "size": 154171015,
-      "sha256": "e20df73a821b4aa3740244c91f678e784f39b02ec6914f47b10ad16e578f4604"
+      "size": 154171500,
+      "sha256": "2e0625ddab517773185ccd1543b9847dc8b4ef6030d0e11ab28738735f7b5f45"
     }
   ],
   "live": "PASS STRUCTURAL (22 cases with lesson checks); semantic review separate",

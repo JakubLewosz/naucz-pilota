@@ -1,12 +1,12 @@
 # Raport z testów
 
-Piko: Misja Funkcja 1.0.0, stan na 28 listopada 2026. Środowisko: macOS arm64, Node 24.11.0, npm 11.6.1.
+Piko: Misja Funkcja 1.0.0, stan na 29 listopada 2026. Środowisko: macOS arm64, Node 24.11.0, npm 11.6.1.
 
 ## Testy automatyczne
 
 - Kontrola typów (TypeScript) i lint (ESLint): bez błędów.
-- 225 testów automatycznych (Vitest), w tym 163 jednostkowe: parser wzorów, geometria i kolizje, zasady zaliczania, kontrakt AI, serwer (sesje, limity, kod dostępu), zapis i migracja postępu oraz oba adaptery AI (Claude i OpenAI) na atrapie HTTP, ukrycie kanonicznej zasady w locie, kontrakt przekonania Piko i pętlę poprawy lekcji, w tym odmowa, ucięta odpowiedź i błędy 400/404/429.
-- 62 testy treści (część powyższych 225): 24 plansze mają sprawdzony poprawny tor, a 37 kontrolnych błędnych wzorów jest poprawnie odrzucanych. Niezależny walidator w Pythonie potwierdza to samo.
+- 231 testów automatycznych (Vitest), w tym 169 jednostkowych: parser wzorów, geometria i kolizje, zasady zaliczania, kontrakt AI, serwer (sesje, limity, kod dostępu), zapis i migracja postępu oraz oba adaptery AI (Claude i OpenAI) na atrapie HTTP, ukrycie kanonicznej zasady w locie, kontrakt przekonania Piko i pętlę poprawy lekcji, w tym odmowa, ucięta odpowiedź i błędy 400/404/429.
+- 62 testy treści (część powyższych 231): 24 plansze mają sprawdzony poprawny tor, a 37 kontrolnych błędnych wzorów jest poprawnie odrzucanych. Niezależny walidator w Pythonie potwierdza to samo.
 - 17 testów całej gry w przeglądarce (Playwright): pełna kampania, ochrona pierwszej próby, opóźniona odpowiedź AI, pominięcie lotu Piko, czyszczenie rozmowy, awarie AI i powrót do trybu pokazowego, kod dostępu, animacja lotu. Zawierają automatyczne kontrole dostępności (axe, poziom A/AA) przy 1366×768, 1440×900 i 390×844.
 
 ## Test na prawdziwym modelu

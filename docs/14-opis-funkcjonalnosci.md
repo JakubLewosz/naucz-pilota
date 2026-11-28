@@ -21,8 +21,8 @@ Piko korzysta z Claude Sonnet 5.5. W lekcji model dostaje opis planszy, sprawdzo
 
 ## Dla kogo i jak
 
-Gra jest po polsku, jednoosobowa, bez kont i rankingów. Postęp zostaje na urządzeniu. Działa w przeglądarce oraz jako aplikacja Windows z wbudowanym połączeniem z Claude, bez zakładania kont i wpisywania kluczy. Bez internetu włącza się tryb pokazowy z przygotowanymi odpowiedziami Piko, a tryb jest zawsze widoczny na ekranie. Ustawienia pozwalają ograniczyć animacje i powiększyć tekst do 200%, a całą grę można obsłużyć klawiaturą.
+Gra jest po polsku, jednoosobowa, bez kont i rankingów. Postęp zostaje na urządzeniu. Działa w przeglądarce oraz jako aplikacja Windows z wbudowanym połączeniem z Claude, bez zakładania kont i wpisywania kluczy. Bez internetu gra proponuje tryb pokazowy z przygotowanymi odpowiedziami Piko, a tryb jest zawsze widoczny na ekranie. Ustawienia pozwalają ograniczyć animacje i powiększyć tekst do 200%, a całą grę można obsłużyć klawiaturą.
 
 ## Technologia
 
-TypeScript, React, Express, SQLite i Electron. Kod jest sprawdzany przez 225 testów automatycznych (w tym 62 testy treści misji) i 17 testów całej gry w przeglądarce.
+TypeScript, React, Express, SQLite i Electron. Kod jest sprawdzany przez 231 testów automatycznych (w tym 62 testy treści misji) i 17 testów całej gry w przeglądarce.

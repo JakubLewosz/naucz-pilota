@@ -29,3 +29,7 @@ it('requires two distinct scene-bound numeric predictions',()=>{
  expect(verifyNumericEvidence(s,'2',[e[0],e[0]]).qualified).toBe(false);
  expect(verifyNumericEvidence(s,'2',e.map(v=>({...v,sceneId:'M02-teach'}))).qualified).toBe(false);
 });
+
+// Zapis, który gracz może wpisać z klawiatury albo skopiować z podglądu „Gra czyta”.
+for (const [exp,[c2,c1,c0]] of Object.entries({'2X+1':[0,2,1],'Y = 3':[0,0,3],'F(x)=x':[0,1,0],'2·x':[0,2,0],'x–1':[0,1,-1],'0,25·(x − 2)²':[0.25,-1,1]} as Record<string,number[]>))
+ it(`parser accepts typed variant ${exp}`,()=>expect(parseExpression(exp).coefficients).toEqual({c2,c1,c0}));

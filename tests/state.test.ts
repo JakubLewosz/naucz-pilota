@@ -151,4 +151,8 @@ it('Piko in another mission receives only previously unlocked canonical rules',(
  const {lessonNote,...proof}=confirmed!;
  expect(lessonNote).toBeDefined();
  expect(rulesForAiTurn(s,'teach')).toEqual([proof]);
+ // W locie Piko w kolejnej misji dostaje wcześniejszą lekcję razem z notatką gracza.
+ s.runs.M02=newRun('M02');
+ s.runs.M02.rule={...confirmed!,missionId:'M02'};
+ expect(rulesForAiTurn(s,'robot_transfer')).toEqual([confirmed,s.runs.M02.rule]);
 });

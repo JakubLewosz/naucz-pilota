@@ -14,11 +14,11 @@ test('jury code authorizes the browser connection and is cleared by a page reloa
  });
  await page.goto('/');
  await page.getByRole('button',{name:'Ustawienia',exact:true}).click();
- await page.getByText('Masz kod dostępu do live?',{exact:true}).click();
- await page.getByLabel('Kod dostępu do live',{exact:true}).fill(code);
+ await page.getByText('Masz kod dostępu do prawdziwego AI?',{exact:true}).click();
+ await page.getByLabel('Kod dostępu do prawdziwego AI',{exact:true}).fill(code);
  await page.getByRole('button',{name:'Połącz z kodem'}).click();
  await expect(page.getByRole('status')).toContainText('Serwer potwierdził dostęp.');
- await expect(page.getByLabel('Kod dostępu do live',{exact:true})).toHaveValue('');
+ await expect(page.getByLabel('Kod dostępu do prawdziwego AI',{exact:true})).toHaveValue('');
  expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain(code);
  expect(observed).toContain(code);
  await page.reload();

@@ -43,4 +43,4 @@ Piko to symulowany uczeń. Model AI nie uczy się trwale z rozmowy: Piko pamięt
 
 ## Kod dostępu
 
-Jeśli prowadzący dał Ci kod do prawdziwego AI, otwórz Ustawienia, rozwiń Masz kod dostępu do live?, wpisz kod i kliknij Połącz z kodem. Po zamknięciu aplikacji trzeba go podać ponownie.
+Jeśli prowadzący dał Ci kod do prawdziwego AI, otwórz Ustawienia, rozwiń Masz kod dostępu do prawdziwego AI?, wpisz kod i kliknij Połącz z kodem. Po zamknięciu aplikacji trzeba go podać ponownie.

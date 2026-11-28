@@ -77,7 +77,7 @@ for(const scenario of [
   await page.getByLabel('Wzór funkcji',{exact:true}).press('Enter');
   await page.getByRole('button',{name:'Teraz naucz Piko'}).click();
   await page.getByRole('button',{name:'Ustawienia',exact:true}).click();
-  await page.getByRole('button',{name:'Wybierz live',exact:true}).click();
+  await page.getByRole('button',{name:'Włącz prawdziwe AI',exact:true}).click();
   await page.getByRole('button',{name:'Wróć do gry'}).click();
   const teach=mission.scenes.teach,w=teach.witness;
   await page.getByLabel('Twój poprawiony wzór').fill(w.expression);

@@ -17,7 +17,7 @@ const browser=await chromium.launch();
 
 async function selectMode(p:Page,mode:'demo'|'live'){
  await p.getByRole('button',{name:'Ustawienia',exact:true}).click();
- await p.getByRole('button',{name:`Wybierz ${mode}`,exact:true}).click();
+ await p.getByRole('button',{name:mode==='live'?'Włącz prawdziwe AI':'Włącz tryb pokazowy',exact:true}).click();
  await p.getByRole('button',{name:'Wróć do gry'}).click();
 }
 async function quickMission(p:Page,m:typeof data.missions[number]){

@@ -38,7 +38,7 @@ function multiply(a: P, b: P): P {
 }
 export function parseExpression(input: string): { ast: AST; coefficients: Polynomial; family: 'constant' | 'linear' | 'quadratic' } {
   if ([...input].length > 120) fail('EXPRESSION_TOO_COMPLEX');
-  const source = input.trim().replace(/−/g, '-').replace(/×/g, '*').replace(/²/g, '^2').replace(/(?<=\d),(?=\d)/g, '.').replace(/^(?:y\s*=|f\s*\(\s*x\s*\)\s*=)\s*/, '');
+  const source = input.trim().toLowerCase().replace(/[−–]/g, '-').replace(/[·∙⋅]/g, '*').replace(/×/g, '*').replace(/²/g, '^2').replace(/(?<=\d),(?=\d)/g, '.').replace(/^(?:y\s*=|f\s*\(\s*x\s*\)\s*=)\s*/, '');
   if (!source) fail('EMPTY_EXPRESSION');
   const tokens: string[] = [];
   let pos = 0;

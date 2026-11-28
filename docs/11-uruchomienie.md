@@ -44,7 +44,7 @@ Dockerfile buduje obraz na Node 24. `deploy/jury/compose.yaml` dodaje Caddy (HTT
 ## Testy
 
 - `npm run typecheck`, `npm run lint`: kontrola typów i stylu.
-- `npm test`: 225 testów automatycznych (silnik, kontrakt AI, serwer, zapis gry, oba adaptery AI na atrapie HTTP oraz 62 testy treści misji).
+- `npm test`: 231 testów automatycznych (silnik, kontrakt AI, serwer, zapis gry, oba adaptery AI na atrapie HTTP oraz 62 testy treści misji).
 - `npm run test:content` (same testy treści) i `python3 tools/validate_missions.py`: poprawność 24 plansz.
 - `npx playwright install chromium`, potem `npm run test:e2e`: 17 testów całej gry w przeglądarce.
 - `npm run test:ai:live -- --dry-run`: przygotowanie zestawu live bez wywołań API.

@@ -63,7 +63,7 @@ try{
  await mkdir('var/video',{recursive:true});await mkdir('release/media',{recursive:true});
  const recording=await browser.newContext({storageState:storage,viewport:{width:1440,height:900},recordVideo:{dir:'var/video',size:{width:1440,height:900}},reducedMotion:'reduce'});
  const p=await recording.newPage();p.on('pageerror',e=>pageErrors.push(e.message));await p.goto('http://127.0.0.1:5173/');
- if(live){await p.getByRole('button',{name:'Ustawienia',exact:true}).click();await p.getByRole('button',{name:'Wybierz live',exact:true}).click();await p.getByRole('button',{name:'Wróć do gry',exact:true}).click();}
+ if(live){await p.getByRole('button',{name:'Ustawienia',exact:true}).click();await p.getByRole('button',{name:'Włącz prawdziwe AI',exact:true}).click();await p.getByRole('button',{name:'Wróć do gry',exact:true}).click();}
  await play(p,data.missions[3],true);assert.deepEqual(pageErrors,[]);await pause(2000);
  await p.screenshot({path:`checks/browser-${mode}.png`,fullPage:true});const video=p.video()!;await recording.close();const file=await video.path();
  const report={date:new Date().toISOString(),status:'PASS',mode,promptVersion:PROMPT_VERSION,source:path.relative(process.cwd(),file),mission:'M04',automated:true,providerCalls:responses.reduce((n,r)=>n+r.model.requestCount,0),responses,pageErrors,transferEngineCode,firstIndependentAttemptPreserved:true,note:live?'Actual live model replies, real UI, no substitutions. Author-prepared automated demonstration.':'Actual UI recording. Scripted demo; no live AI claim.'};

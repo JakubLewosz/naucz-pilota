@@ -22,6 +22,10 @@ Film jest animacją renderowaną klatka po klatce (HTML + Playwright), z czterem
 | Wstawki 3–4 | Udany lot w grze, samodzielna próba, dziennik |
 | Jak to działa | Lekcja → Claude jako Piko → wzór → silnik gry |
 
+## Dźwięk i grafika
+
+Lektor i głos Piko to synteza mowy (Piper TTS, otwarte głosy `pl_PL-mc_speech-medium` i `pl_PL-gosia-medium`). Muzykę w tle generuje własny skrypt `tools/film-music.py`, bez cudzych nagrań. Grafika i animacje są własne, czcionki na otwartej licencji SIL OFL.
+
 ## Jak odtworzyć
 
 1. Nagranie rozgrywki: `npx tsx tools/record-film.ts` (wymaga `npm run dev` z AI_MODE=live).

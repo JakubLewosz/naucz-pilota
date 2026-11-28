@@ -71,11 +71,11 @@ for(const size of [{width:1366,height:768},{width:1440,height:900},{width:390,he
 });
 test('live connection error preserves input and requires explicit demo selection',async({page})=>{
  await page.goto('/');await page.getByRole('button',{name:'Rozpocznij'}).click();await practice(page,data.missions[0]);
- await page.getByRole('button',{name:'Ustawienia',exact:true}).click();await page.getByRole('button',{name:'Wybierz live'}).click();await page.getByRole('button',{name:'Wróć do gry'}).click();
+ await page.getByRole('button',{name:'Ustawienia',exact:true}).click();await page.getByRole('button',{name:'Włącz prawdziwe AI'}).click();await page.getByRole('button',{name:'Wróć do gry'}).click();
  await page.route('**/api/session',r=>r.abort('failed'));
  await page.getByLabel('Co Piko powinien zmienić i dlaczego?').fill('Podnoszę cały wykres.');await page.getByRole('button',{name:'Powiedz Piko'}).click();
  await expect(page.getByTestId('ai-mode')).toContainText('AI niedostępne');await expect(page.getByLabel('Co Piko powinien zmienić i dlaczego?')).toHaveValue('Podnoszę cały wykres.');
- await page.getByRole('button',{name:'Wybierz tryb demonstracyjny'}).click();await expect(page.getByTestId('ai-mode')).toContainText('Tryb pokazowy');
+ await page.getByRole('button',{name:'Przejdź na tryb pokazowy'}).click();await expect(page.getByTestId('ai-mode')).toContainText('Tryb pokazowy');
 });
 test('keyboard path, offline demo and 200% text keep primary actions available',async({page,context})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/');
@@ -98,7 +98,7 @@ test('keyboard path, offline demo and 200% text keep primary actions available',
 
 async function selectMode(page:Page,mode:'live'|'demo'){
  await page.getByRole('button',{name:'Ustawienia',exact:true}).click();
- await page.getByRole('button',{name:`Wybierz ${mode}`,exact:true}).click();
+ await page.getByRole('button',{name:mode==='live'?'Włącz prawdziwe AI':'Włącz tryb pokazowy',exact:true}).click();
  await page.getByRole('button',{name:'Wróć do gry'}).click();
 }
 test('MOCK: skip during a 21 s desktop reply preserves the independent attempt and archive',async({page})=>{
@@ -130,7 +130,7 @@ test('MOCK: skip during a 21 s desktop reply preserves the independent attempt a
  await teach(page,data.missions[0]);
  await page.getByRole('button',{name:'Ustawienia',exact:true}).click();
  await page.getByLabel('Wielkość tekstu').selectOption('2');
- await page.getByRole('button',{name:'Wybierz live',exact:true}).click();
+ await page.getByRole('button',{name:'Włącz prawdziwe AI',exact:true}).click();
  await page.getByRole('button',{name:'Wróć do gry'}).click();
 
  const ask=page.getByRole('button',{name:'Piko, spróbuj sam'});
@@ -203,7 +203,7 @@ for(const path of ['demo','skip'] as const)test(`two failed live turns, reload, 
  expect(requests).toHaveLength(2);
  expect(requests[1].ruleEvidence[0].lessonNote).toMatchObject({explanationPL:mission.ruleText,source:'demo'});
  if(path==='demo'){
-  await page.getByRole('button',{name:'Wybierz tryb demonstracyjny'}).click();
+  await page.getByRole('button',{name:'Przejdź na tryb pokazowy'}).click();
   await expect(page.getByTestId('ai-mode')).toContainText('Tryb pokazowy');
   await transfer(page);
  }else await page.getByRole('button',{name:'Pomiń lot Piko'}).click();

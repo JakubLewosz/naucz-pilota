@@ -45,7 +45,7 @@ try{
  if(!prototype)await capture('lesson');
  await page.getByRole('button',{name:'Zapisz notatkę dla Piko'}).click();
  await page.getByRole('button',{name:'Ustawienia',exact:true}).click();
- await page.getByRole('button',{name:'Wybierz live',exact:true}).click();
+ await page.getByRole('button',{name:'Włącz prawdziwe AI',exact:true}).click();
  await page.getByRole('button',{name:'Wróć do gry'}).click();
  await page.route('**/api/session',route=>route.fulfill({json:{sessionId:crypto.randomUUID(),sessionRevision:0}}));
  // A deliberately pending local route captures the UI without contacting a provider.
@@ -67,7 +67,7 @@ try{
  assert.equal(await page.getByRole('button',{name:'Dziennik zasad'}).count(),0);
  if(!prototype){
   await page.getByRole('button',{name:'Ustawienia',exact:true}).click();
-  await page.getByRole('button',{name:'Wybierz demo',exact:true}).click();
+  await page.getByRole('button',{name:'Włącz tryb pokazowy',exact:true}).click();
   await page.getByRole('button',{name:'Wróć do gry'}).click();
   await capture('independent');
   await page.getByLabel('Wzór funkcji',{exact:true}).fill('0');
