@@ -8,11 +8,12 @@ import {createApp} from './app';
 import {Store} from './store';
 import {anthropicProvider,type AnthropicEffort} from './provider';
 
-export type EmbeddedOptions={key:string;dbPath:string;model?:string;effort?:AnthropicEffort;dailyBudget?:number};
+/** fetch: w Electronie net.fetch (sieć Chromium: proxy i certyfikaty systemu, jak w przeglądarce). */
+export type EmbeddedOptions={key:string;dbPath:string;model?:string;effort?:AnthropicEffort;dailyBudget?:number;fetch?:typeof fetch};
 
-export function startEmbedded({key,dbPath,model='claude-sonnet-5-5',effort='medium',dailyBudget=150}:EmbeddedOptions):Promise<{port:number;close:()=>void}>{
+export function startEmbedded({key,dbPath,model='claude-sonnet-5-5',effort='medium',dailyBudget=150,fetch:transportFetch}:EmbeddedOptions):Promise<{port:number;close:()=>void}>{
  const store=new Store(dbPath);
- const app=createApp({store,provider:anthropicProvider(key,model,8192,{effort}),config:{
+ const app=createApp({store,provider:anthropicProvider(key,model,8192,{effort,...(transportFetch?{fetch:transportFetch}:{})}),config:{
   mode:'live',provider:'anthropic',model,production:false,publicOrigin:'app://piko',
   dailyBudget,timeoutMs:90000,sessionLimit:6,maxProviderRequests:2,bodyBytes:16384,
   accessCode:'',requireAccessCode:false

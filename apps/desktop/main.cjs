@@ -19,7 +19,8 @@ async function startEmbeddedAi(){
   const cfg=JSON.parse(fs.readFileSync(aiPath,'utf8')),salt=Buffer.from(cfg.s,'base64');
   const key=Buffer.from(Buffer.from(cfg.k,'base64').map((b,i)=>b^salt[i%salt.length])).toString('utf8');
   const server=require(path.join(__dirname,'embedded-server.cjs'));
-  embedded=await server.startEmbedded({key,dbPath:path.join(app.getPath('userData'),'piko-ai.sqlite'),model:cfg.model,effort:cfg.effort,dailyBudget:cfg.dailyBudget});
+  // Połączenie z Anthropic przez sieć Chromium: działa za proxy i z antywirusem skanującym HTTPS, jak przeglądarka.
+  embedded=await server.startEmbedded({key,dbPath:path.join(app.getPath('userData'),'piko-ai.sqlite'),model:cfg.model,effort:cfg.effort,dailyBudget:cfg.dailyBudget,fetch:(url,init)=>net.fetch(url,init)});
   base=`http://127.0.0.1:${embedded.port}/`;
  }catch(error){console.error('Embedded AI unavailable:',error instanceof Error?error.message:error);embedded=null;}
 }
@@ -48,6 +49,9 @@ async function relay(route,body){
  }
 }
 function assertSender(event){if(!windowRef||event.sender!==windowRef.webContents||!event.senderFrame||!/^app:\/\/piko\//.test(event.senderFrame.url))throw new Error('Niedozwolony nadawca IPC.');}
+// Jedna kopia aplikacji: drugie uruchomienie pokazuje już otwarte okno.
+if(!app.requestSingleInstanceLock())app.exit(0);
+app.on('second-instance',()=>{if(windowRef){if(windowRef.isMinimized())windowRef.restore();windowRef.focus();}});
 app.whenReady().then(async()=>{
  await startEmbeddedAi();
  protocol.handle('app',request=>{
@@ -78,4 +82,5 @@ app.whenReady().then(async()=>{
  windowRef.webContents.session.setPermissionRequestHandler((_wc,_permission,callback)=>callback(false));
  windowRef.loadURL('app://piko/index.html');
 });
-app.on('window-all-closed',()=>{embedded?.close();app.quit();});
+// Zamknięcie okna kończy cały proces (także wbudowany serwer AI).
+app.on('window-all-closed',()=>{try{embedded?.close();}catch(error){console.error('Embedded AI close failed:',error instanceof Error?error.message:error);}app.exit(0);});

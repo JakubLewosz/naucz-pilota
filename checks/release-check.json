@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-28T22:50:34.424Z",
+  "date": "2026-11-28T23:10:16.635Z",
   "status": "PASS LOCAL CHECKS",
   "checks": [
     {
@@ -116,8 +116,8 @@
     },
     {
       "file": "Piko_Misja_Funkcja_1.0.0_Windows_x64.zip",
-      "size": 154171014,
-      "sha256": "1b850a7e6c9121a62812980a47bd36c3b3f8d97f50022964032f008ff54c66ab"
+      "size": 154171015,
+      "sha256": "e20df73a821b4aa3740244c91f678e784f39b02ec6914f47b10ad16e578f4604"
     }
   ],
   "live": "PASS STRUCTURAL (22 cases with lesson checks); semantic review separate",
