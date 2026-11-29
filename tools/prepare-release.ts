@@ -7,7 +7,10 @@ const root=process.env.PIKO_RELEASE_DIR??'release/Piko_Misja_Funkcja_zgloszenie'
 // Odśwież tylko wygenerowane części; skany formularzy w 01_formularze zostają.
 for(const dir of ['02_aplikacja','03_kod','04_instrukcja','05_prezentacja','06_weryfikacja'])await rm(`${root}/${dir}`,{recursive:true,force:true});
 for(const dir of ['01_formularze','02_aplikacja','03_kod','04_instrukcja','05_prezentacja','06_weryfikacja'])await mkdir(`${root}/${dir}`,{recursive:true});
-await writeFile(`${root}/01_formularze/DO_UZUPELNIENIA.txt`,'Tu wstaw skany: Karta Zgłoszenia (Załącznik nr 1) i Klauzula Informacyjna (Załącznik nr 2), wypełnione i podpisane (za osoby niepełnoletnie podpisuje także rodzic lub opiekun). Formularze do pobrania ze strony konkursu.\n');
+// Notatka tylko dopóki w folderze nie ma skanów (PDF/JPG/PNG); po ich dodaniu znika.
+const formNote=`${root}/01_formularze/DO_UZUPELNIENIA.txt`;
+if((await readdir(`${root}/01_formularze`)).some(f=>/\.(pdf|jpe?g|png)$/i.test(f)))await rm(formNote,{force:true});
+else await writeFile(`${root}/01_formularze/DO_UZUPELNIENIA.txt`,'Tu wstaw skany: Karta Zgłoszenia (Załącznik nr 1) i Klauzula Informacyjna (Załącznik nr 2), wypełnione i podpisane (za osoby niepełnoletnie podpisuje także rodzic lub opiekun). Formularze do pobrania ze strony konkursu.\n');
 for(const [source,target] of [
  [process.env.PIKO_WINDOWS_ZIP??'release/bin/Piko_Misja_Funkcja_1.0.0_Windows_x64.zip','02_aplikacja/Piko_Misja_Funkcja_Windows.zip'],
  ['output/pdf/instrukcja_uruchomienia.pdf','02_aplikacja/instrukcja_uruchomienia.pdf'],
